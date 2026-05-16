@@ -1,57 +1,49 @@
-# Welcome to your Expo app 👋
+# 🚖 Taxi Fare Calculator (Mobile Application)
+> **โปรเจกต์ระบบคำนวณค่าโดยสารแท็กซี่มิเตอร์อัตราก้าวหน้า** > รายวิชาการพัฒนาแอปพลิเคชันบนอุปกรณ์เคลื่อนที่ | ข้อสอบวัดผลกลางภาค (MIDTERM)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+---
 
-## Get started
+## 📸 หน้าจอการทำงานของแอปพลิเคชัน (Screenshots Presentation)
 
-1. Install dependencies
+| 1. หน้าจอ Splash Screen (`index.tsx`) | 2. หน้าจอหลักคำนวณค่าโดยสาร (`taxi_fare.tsx`) |
+| :---: | :---: |
+| <img width="280"  alt="localhost_8081_(iPhone 14 Pro Max)" src="https://github.com/user-attachments/assets/34592cd3-bd77-471d-b5db-089ae0a81932" /> | <img width="280"  alt="localhost_8081_(iPhone 14 Pro Max) (1)" src="https://github.com/user-attachments/assets/37951cb2-c5a6-4407-8055-91c6de064b3e" /> |
+| *แสดงโลโก้, แอนิเมชัน Loading 3 วินาที และข้อมูลนักศึกษา* | *ฟอร์มรับค่าระยะทาง/เวลารถติด พร้อมแสดงผลลัพธ์แบบเรียลไทม์* |
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## 📱 คุณสมบัติและการทำงาน (Application Features)
 
-   ```bash
-   npx expo start
-   ```
+1. **Automated Navigation (Splash Screen):** เมื่อเปิดแอปพลิเคชัน ระบบจะดึงรูปถ่ายจากภายในเครื่องขึ้นมาแสดง พร้อมสั่งงาน `ActivityIndicator` ให้หมุนเพื่อจำลองการโหลดข้อมูล และทำการเปลี่ยนหน้าจอด้วย `router.replace` ไปยังหน้าคำนวณอัตโนมัติภายใน 3 วินาที
+2. **Progressive Rate Calculation (ตรรกะคิดเงินขั้นบันได):** พัฒนาระบบคำนวณตามเกณฑ์ขั้นบันไดจริงของรถแท็กซี่มิเตอร์ เพื่อความถูกต้องแม่นยำ:
+   * **กิโลเมตรที่ 1:** 35.00 บาท (อัตราแรกเข้า)
+   * **กิโลเมตรที่ 2 - 10:** กิโลเมตรละ 6.50 บาท
+   * **กิโลเมตรที่ 11 - 20:** กิโลเมตรละ 7.00 บาท
+   * **กิโลเมตรที่ 21 - 40:** กิโลเมตรละ 8.00 บาท
+   * **กิโลเมตรที่ 41 - 60:** กิโลเมตรละ 8.50 บาท
+   * **กิโลเมตรที่ 61 - 80:** กิโลเมตรละ 9.00 บาท
+   * **กิโลเมตรที่ 81 ขึ้นไป:** กิโลเมตรละ 10.50 บาท
+   * **กรณีรถจอดนิ่ง/จราจรติดขัด:** นาทีละ 3.00 บาท
+3. **Robust Data Validation (ระบบป้องกันข้อมูล):**
+   * ตรวจสอบห้ามไม่ให้ผู้ใช้ปล่อยช่องข้อมูลทิ้งว่าง
+   * แจ้งเตือน (Alert) ทันทีหากมีการกรอกตัวอักษร หรือกรอกตัวเลขที่มีค่าติดลบ (< 0)
+4. **Form Reset System:** ปรับแต่งปุ่ม "ยกเลิก" ให้ทำการล้างสถานะ (State) ของระยะทาง, เวลารถติด ให้กลับเป็นค่าว่าง และรีเซ็ตผลลัพธ์ยอดรวมให้กลับไปเริ่มต้นที่ `0.00` บาท ทันที
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-## Get a fresh project
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-"# rn-6852D10043-app" 
+## 📂 โครงสร้างซอร์สโค้ดของโปรเจกต์ (Project Structure)
+```text
+rn-6852D10043-app/
+├── assets/
+│   └── images/
+│       └── me.png           <-- ไฟล์รูปถ่ายจริงของผู้พัฒนาที่นำมาผูกในแอป
+├── src/
+│   └── app/
+│       ├── _layout.tsx      <-- การจัดการ Stack Navigation (ซ่อนระบบ Header ของระบบ)
+│       ├── index.tsx        <-- โครงสร้างหน้าโหลดและข้อมูลนักศึกษา
+│       └── taxi_fare.tsx    <-- ส่วนรับฟอร์มข้อมูลและการคำนวณขั้นบันได
+├── package.json             <-- ไฟล์สรุป Dependency และโมดูลหลักของระบบ
+└── README.md                <-- เอกสารนำเสนอโปรเจกต์เล่มนี้
